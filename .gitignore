@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Credentials and local environment
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+
+# Power BI local cache and settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json
+
+# Temporary and Office lock files
+*.log
+~$*.docx
+~$*.xlsx
+.DS_Store
+Thumbs.db
+
+# Local source data (download separately; see 02_Data/README.md)
+02_Data/raw/
+02_Data/cleaned/

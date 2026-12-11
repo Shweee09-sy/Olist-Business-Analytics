@@ -1,0 +1,30 @@
+{
+  "source_archive": "Final BA Project(1).zip",
+  "source_entries": 305,
+  "portfolio_root": "Olist_GitHub_Ready",
+  "included": [
+    "final DOCX report",
+    "Python notebook",
+    "main SQL script",
+    "SQL result exports",
+    "PBIP report and semantic model source (excluding local caches/settings)",
+    "PBIX snapshot",
+    "Power BI PDF",
+    "model view screenshot",
+    "ER diagram",
+    "data dictionary",
+    "table relationships",
+    "DAX measures",
+    "model validation",
+    "README",
+    ".gitignore",
+    "dashboard previews"
+  ],
+  "excluded": [
+    "raw and cleaned CSV datasets (source is linked in 02_Data/README.md)",
+    "nested raw-data ZIP archive",
+    "Jupyter checkpoint duplicate",
+    "Power BI local cache and settings files"
+  ],
+  "note": "No original source archive files were modified; this is a newly assembled portfolio copy."
+}
