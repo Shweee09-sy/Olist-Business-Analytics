@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5a31aa7c59c5e88a761f",
+  "position": {
+    "x": 10.82071151814019,
+    "y": 218.57837266643185,
+    "z": 2000,
+    "height": 90.8939767523776,
+    "width": 255.36879182810847,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Average Orders per Customer"
+                }
+              },
+              "queryRef": "_Measures.Average Orders per Customer",
+              "nativeQueryRef": "Average Orders per Customer"
+            }
+          ]
+        }
+      }
+    },
+    "autoSelectVisualType": true,
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,136 @@
+table 'public reviews'
+	lineageTag: b0d4b0aa-107f-4507-9d83-43e9409ff353
+
+	measure 'Total Reviews' =
+			
+			DISTINCTCOUNT('public reviews'[review_id])
+		formatString: 0
+		lineageTag: 1f46d351-2b2d-4988-bc0f-50d4658dd1fd
+
+	measure 'Positive Review Rate' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        DISTINCTCOUNT('public reviews'[order_id]),
+			        'public reviews'[review_score] >= 4
+			    ),
+			    DISTINCTCOUNT('public reviews'[order_id]),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 63cc3f3f-b3e8-43da-b546-cfb1f8d25070
+
+	measure 'Low Rating Reviews' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('public reviews'[review_id]),
+			    'public reviews'[review_score] <= 2
+			)
+		formatString: 0
+		lineageTag: fcd239fc-1032-4b41-aa40-f1f4428cf414
+
+	measure 'Low Rating % by Category' =
+			
+			DIVIDE(
+			    [Low Rating Reviews by Category],
+			    CALCULATE(
+			        DISTINCTCOUNT('public reviews'[review_id]),
+			        TREATAS(
+			            CALCULATETABLE(
+			                VALUES('public order_item'[order_id])
+			            ),
+			            'public reviews'[order_id]
+			        )
+			    ),
+			    0
+			)
+		lineageTag: 535e6bcc-8db7-4eb1-952e-74d1ce5cb66b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Low Rating Reviews by Category' =
+			
+			VAR CategoryOrders =
+			    CALCULATETABLE(
+			        VALUES('public order_item'[order_id])
+			    )
+			RETURN
+			    CALCULATE(
+			        DISTINCTCOUNT('public reviews'[review_id]),
+			        'public reviews'[review_score] <= 2,
+			        TREATAS(
+			            CategoryOrders,
+			            'public reviews'[order_id]
+			        )
+			    )
+		formatString: 0
+		lineageTag: cf1172cb-de97-4993-a22a-80fe04eb91a9
+
+	column review_id
+		dataType: string
+		lineageTag: d8114450-64d3-4ce2-979c-f064df633a39
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 3d4457d4-9683-4afa-9869-e73726390bf6
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: da78024f-c366-446b-b42e-2c84739f1fb4
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_creation_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a2ccafae-2a81-4a46-9107-7b16c90b7df1
+		summarizeBy: none
+		sourceColumn: review_creation_date
+
+		variation Variation
+			isDefault
+			relationship: 848f99f6-8694-4965-8712-633bd2c44078
+			defaultHierarchy: LocalDateTable_bb4bc887-a9ab-4082-a07d-31eed597d434.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_answer_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d728aecc-68f1-4b91-9ac1-eec7b17bed96
+		summarizeBy: none
+		sourceColumn: review_answer_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 989f5b44-2a06-4ec0-9fda-19fe9e54ed3e
+			defaultHierarchy: LocalDateTable_7ed19989-d41b-4900-90fd-2fba414f73ad.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public reviews' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:1537", "olist_ecommerce_analytics"),
+				    public_reviews = Source{[Schema="public",Item="reviews"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(public_reviews,{"public.orders"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"review_score", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

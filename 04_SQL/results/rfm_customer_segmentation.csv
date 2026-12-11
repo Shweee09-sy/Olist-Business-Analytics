@@ -1,0 +1,9 @@
+"customer_segment","customer_count","average_recency_days","average_frequency","average_customer_value","total_customer_value"
+"Champions",931,89.27,2.19,327.74,305122.29
+"High-Value Inactive",13708,394.79,1.00,277.93,3809864.25
+"Promising",14403,92.09,1.00,267.84,3857685.62
+"At Risk",997,381.80,2.08,249.52,248766.51
+"Loyal Customers",873,177.23,2.07,199.91,174519.95
+"Needs Attention",18047,220.30,1.00,129.99,2345987.80
+"Hibernating",22684,395.64,1.00,56.00,1270251.23
+"Recent Customers",21715,90.12,1.00,55.69,1209300.46

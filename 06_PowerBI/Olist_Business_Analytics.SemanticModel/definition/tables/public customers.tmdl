@@ -1,0 +1,58 @@
+table 'public customers'
+	lineageTag: 24aeba6a-879b-49a9-bcb0-4419d9f3fe11
+
+	column customer_id
+		dataType: string
+		lineageTag: e23fa4a1-9216-48ae-acde-91b9386e2cfd
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: bf6c5deb-d591-4081-b2a5-f48f6977baa1
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_zip_code_prefix
+		dataType: int64
+		formatString: 0
+		lineageTag: a050bc33-af76-4b11-b3d4-ce4e012df6c2
+		summarizeBy: none
+		sourceColumn: customer_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: cc9ca329-c8b4-4d5e-9dcf-283e20acba3f
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: 1a82aaab-4cbb-48d6-b0a8-893f1ae4acbf
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public customers' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:1537", "olist_ecommerce_analytics"),
+				    public_customers = Source{[Schema="public",Item="customers"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(public_customers,{"public.orders"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

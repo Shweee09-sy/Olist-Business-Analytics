@@ -1,0 +1,111 @@
+table 'public products'
+	lineageTag: 424e0d70-3c6a-4fc4-bae6-4ea45e55b999
+
+	column product_id
+		dataType: string
+		lineageTag: dbfa15d8-dbbe-4f90-bb4a-db3da990bcb3
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name
+		dataType: string
+		lineageTag: 2e094ee5-9a0c-4a94-b98b-3223edc617ac
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name_lenght
+		dataType: double
+		lineageTag: 14e02a75-9fff-421c-8b7b-633bc0f98be2
+		summarizeBy: sum
+		sourceColumn: product_name_lenght
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product_description_lenght
+		dataType: double
+		lineageTag: c3b3a780-fdd8-4932-a22f-18d022cb1848
+		summarizeBy: sum
+		sourceColumn: product_description_lenght
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product_photos_qty
+		dataType: double
+		lineageTag: 4e70ffd7-526c-4a9f-b572-889818e40317
+		summarizeBy: sum
+		sourceColumn: product_photos_qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product_weight_g
+		dataType: double
+		lineageTag: 6f5a06c4-0de5-4eac-a914-9fbbd5298c2e
+		summarizeBy: sum
+		sourceColumn: product_weight_g
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product_length_cm
+		dataType: double
+		lineageTag: 24c9bd19-cb4b-4382-8167-c780ccc3497c
+		summarizeBy: sum
+		sourceColumn: product_length_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product_height_cm
+		dataType: double
+		lineageTag: a99af6cb-1021-4003-892f-c45fd30869f8
+		summarizeBy: sum
+		sourceColumn: product_height_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product_width_cm
+		dataType: double
+		lineageTag: 9fe61997-c0cd-440c-a858-6f407a39b684
+		summarizeBy: sum
+		sourceColumn: product_width_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product_category_name_english
+		dataType: string
+		lineageTag: 8a880799-2003-4696-9924-24a1200709ee
+		summarizeBy: none
+		sourceColumn: product_category_name_english
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public products' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:1537", "olist_ecommerce_analytics"),
+				    public_products = Source{[Schema="public",Item="products"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(public_products,{"public.order_item"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

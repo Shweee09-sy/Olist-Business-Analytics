@@ -1,0 +1,242 @@
+table 'public orders'
+	lineageTag: 992dc076-28a8-40e6-9009-45b2767ffe20
+
+	measure 'Delayed Orders' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('public orders'[order_id]),
+			    FILTER(
+			        'public orders',
+			        NOT ISBLANK('public orders'[order_delivered_customer_date])
+			            &&
+			        NOT ISBLANK('public orders'[order_estimated_delivery_date])
+			            &&
+			        'public orders'[order_delivered_customer_date]
+			            > 'public orders'[order_estimated_delivery_date]
+			    )
+			)
+		formatString: 0
+		lineageTag: f3f73d9f-f89d-4b9d-81ec-66e31be1c475
+
+	measure 'Average Actual Delivery Days' =
+			
+			AVERAGEX(
+			    FILTER(
+			        'public orders',
+			        NOT ISBLANK('public orders'[order_purchase_timestamp])
+			            &&
+			        NOT ISBLANK('public orders'[order_delivered_customer_date])
+			            &&
+			        NOT ISBLANK('public orders'[order_estimated_delivery_date])
+			    ),
+			    DATEDIFF(
+			        'public orders'[order_purchase_timestamp],
+			        'public orders'[order_delivered_customer_date],
+			        DAY
+			    )
+			)
+		lineageTag: 3b8dcb9f-3355-4fc5-a0d2-4ed037335b82
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Estimated Delivery Days' =
+			
+			AVERAGEX(
+			    FILTER(
+			        'public orders',
+			        NOT ISBLANK('public orders'[order_purchase_timestamp])
+			            &&
+			        NOT ISBLANK('public orders'[order_delivered_customer_date])
+			            &&
+			        NOT ISBLANK('public orders'[order_estimated_delivery_date])
+			    ),
+			    DATEDIFF(
+			        'public orders'[order_purchase_timestamp],
+			        'public orders'[order_estimated_delivery_date],
+			        DAY
+			    )
+			)
+		lineageTag: b2e541e4-ea8f-4e9d-8623-30333977d89d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_id
+		dataType: string
+		lineageTag: 616f95ad-5514-49cc-8f8f-bc20471948e1
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: df615892-b9ca-4a26-9c94-40675be9d543
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 695f1932-4e0c-4b39-a2e4-23c08974b64b
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 22ec3ead-bb4e-40a9-93f3-3111909f839e
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d195e9ca-7f0e-4039-98ab-463232efb815
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		variation Variation
+			isDefault
+			relationship: bcbbc3cf-7c9f-4919-a2ee-b7a3d2332d39
+			defaultHierarchy: LocalDateTable_243a010a-b936-49a8-b950-a104633d368c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d1b4caa9-e12a-43b8-b1af-fb915b98dc6d
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		variation Variation
+			isDefault
+			relationship: 653cf43e-bdb8-4268-b156-dc23b5985ed7
+			defaultHierarchy: LocalDateTable_475aca47-2cf3-4e4e-821b-3b3e9cbf30ac.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 56fa6dd0-a139-460d-8d34-fefaeba96869
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: c26bda21-ecca-4632-8f42-1bdfd106a566
+			defaultHierarchy: LocalDateTable_b6c25f87-ae62-4a34-b823-0ba8472c56cc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a0312ad5-fdaa-4cd1-9350-8abdc9b4cebd
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: efc590f2-d9d8-44b8-9a7f-6ee3d444a086
+			defaultHierarchy: LocalDateTable_62a502a0-6d18-4164-b4f2-214954a707f8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Delivery Performance' =
+			
+			IF(
+			    'public orders'[order_status] <> "delivered",
+			    BLANK(),
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK('public orders'[order_delivered_customer_date]), BLANK(),
+			        ISBLANK('public orders'[order_estimated_delivery_date]), BLANK(),
+			        'public orders'[order_delivered_customer_date]
+			            < 'public orders'[order_estimated_delivery_date], "Early",
+			        'public orders'[order_delivered_customer_date]
+			            = 'public orders'[order_estimated_delivery_date], "On-time",
+			        "Late"
+			    )
+			)
+		lineageTag: 6ed610db-f2c6-449d-8592-725da381d6e0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month =
+			
+			FORMAT(
+			    'public orders'[order_purchase_timestamp],
+			    "MMM yyyy"
+			)
+		lineageTag: 2a83f2a9-eb46-430b-8435-a31a20c9c2fd
+		summarizeBy: none
+		sortByColumn: 'YearMonth Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'YearMonth Sort' =
+			
+			YEAR('public orders'[order_purchase_timestamp]) * 100
+			    + MONTH('public orders'[order_purchase_timestamp])
+		formatString: 0
+		lineageTag: 4696c170-9327-4f6c-8180-914b83885641
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery Status' =
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK('public orders'[order_delivered_customer_date]),
+			        "Not Delivered",
+			    ISBLANK('public orders'[order_estimated_delivery_date]),
+			        "Estimate Unavailable",
+			    'public orders'[order_delivered_customer_date]
+			        < 'public orders'[order_estimated_delivery_date],
+			        "Early",
+			    'public orders'[order_delivered_customer_date]
+			        = 'public orders'[order_estimated_delivery_date],
+			        "On-Time",
+			    "Late"
+			)
+		lineageTag: 7442a8ca-8ff3-469a-aafd-066d9b0825f7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public orders' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:1537", "olist_ecommerce_analytics"),
+				    public_orders = Source{[Schema="public",Item="orders"]}[Data],
+				    #"Reordered Columns" = Table.ReorderColumns(public_orders,{"order_id", "customer_id", "order_status", "order_purchase_timestamp", "order_approved_at", "order_delivered_carrier_date", "order_delivered_customer_date", "order_estimated_delivery_date", "public.order_item", "public.payments", "public.customers", "public.reviews"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Reordered Columns",{"public.order_item", "public.payments", "public.customers", "public.reviews"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,56 @@
+table cohort_retention_matrix
+	lineageTag: 38f795ff-ea84-4f9c-848c-f89a122691c6
+
+	column cohort_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c1354842-2398-41de-9319-009d33899272
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		variation Variation
+			isDefault
+			relationship: d608af66-3ab4-4ef5-9972-96e713bd0c80
+			defaultHierarchy: LocalDateTable_b9153105-13ca-4221-ab0b-de4934715f34.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cohort_index
+		dataType: int64
+		formatString: 0
+		lineageTag: a0e223e3-4cf9-4de2-816b-169df1039a49
+		summarizeBy: sum
+		sourceColumn: cohort_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column retention_percentage
+		dataType: double
+		lineageTag: 10047c18-d394-42b6-9b8b-9f389d5f2069
+		summarizeBy: sum
+		sourceColumn: retention_percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition cohort_retention_matrix = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\shwet\OneDrive\Desktop\Final BI Project\01_Data\Cleaned_Data\cohort_retention_matrix.csv"),[Delimiter=",", Columns=27, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"cohort_month", type date}, {"0", Int64.Type}, {"1", type number}, {"2", type number}, {"3", type number}, {"4", type number}, {"5", type number}, {"6", type number}, {"7", type number}, {"8", type number}, {"9", type number}, {"10", type number}, {"11", type number}, {"12", type number}, {"13", type number}, {"14", type number}, {"15", type number}, {"16", type number}, {"17", type number}, {"18", Int64.Type}, {"19", type number}, {"20", type number}, {"21", Int64.Type}, {"22", Int64.Type}, {"23", Int64.Type}, {"24", Int64.Type}, {"25", Int64.Type}}),
+				    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(#"Changed Type", {"cohort_month"}, "Attribute", "Value"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Other Columns",{{"Attribute", "cohort_index"}, {"Value", "retention_percentage"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"cohort_index", Int64.Type}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type1", each true)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

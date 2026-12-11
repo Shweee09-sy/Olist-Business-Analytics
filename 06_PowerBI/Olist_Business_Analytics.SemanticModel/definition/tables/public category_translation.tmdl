@@ -1,0 +1,32 @@
+table 'public category_translation'
+	lineageTag: b706efc2-f339-4e23-85b3-2a3e04c83c4b
+
+	column product_category_name
+		dataType: string
+		lineageTag: 9c709f47-40bf-430b-b7ce-8e0504a8533a
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name_english
+		dataType: string
+		lineageTag: 8246a10d-79a8-4a06-baa1-0afea30b8e31
+		summarizeBy: none
+		sourceColumn: product_category_name_english
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public category_translation' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:1537", "olist_ecommerce_analytics"),
+				    public_category_translation = Source{[Schema="public",Item="category_translation"]}[Data]
+				in
+				    public_category_translation
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

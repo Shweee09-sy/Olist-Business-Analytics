@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Olist_Business_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d5b33aba-0506-4e93-a16a-99385e84efce"
+  }
+}

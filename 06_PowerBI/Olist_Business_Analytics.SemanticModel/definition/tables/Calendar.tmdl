@@ -1,0 +1,66 @@
+table Calendar
+	lineageTag: 9f7ec33d-bbf9-4266-b0b7-89b53eed80ee
+
+	measure 'Customer Purchase Count' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('public orders'[order_id]),
+			    ALLEXCEPT(
+			        'public customers',
+			        'public customers'[customer_unique_id]
+			    )
+			)
+		formatString: 0
+		lineageTag: f0d4f3c9-a12e-44e1-8b06-8c79e06ec6a6
+
+	measure 'Customer Type' =
+			
+			BLANK()
+		formatString: 0
+		lineageTag: e4cb2b83-3f0e-4d19-af2f-6af64ee7cc13
+
+	column Date
+		formatString: General Date
+		lineageTag: 8da42932-259f-4f5f-8e18-198ddbcd94a8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: ca42fdd2-8fea-45ca-98a4-d68037d7d728
+			defaultHierarchy: LocalDateTable_8e0510e9-cfb5-4d02-8909-2509cc275233.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month = ```
+			
+			FORMAT('Calendar'[Date], "MMM yyyy") 
+			```
+		lineageTag: c9aa91cb-1bd2-4aba-a51a-307341c056ef
+		summarizeBy: none
+		sortByColumn: 'YearMonth Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'YearMonth Sort' =
+			
+			YEAR('Calendar'[Date]) * 100
+			    + MONTH('Calendar'[Date])
+		formatString: 0
+		lineageTag: ff190e5a-c6cb-43f6-a54c-02712a6b33a4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				CALENDAR(
+				    MIN('public orders'[order_purchase_timestamp]),
+				    MAX('public orders'[order_purchase_timestamp])
+				)
+
+	annotation PBI_Id = 7d0fe71c763e40028e9e74478f1434c6
+

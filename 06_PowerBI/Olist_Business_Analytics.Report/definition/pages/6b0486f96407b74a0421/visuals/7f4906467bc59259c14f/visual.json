@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7f4906467bc59259c14f",
+  "position": {
+    "x": 9.16262769368429,
+    "y": 201.57780926105434,
+    "z": 2000,
+    "height": 93.916933860263953,
+    "width": 233.64700618894935,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public payments"
+                    }
+                  },
+                  "Property": "Total Payment Orders"
+                }
+              },
+              "queryRef": "public payments.Total Payment Orders",
+              "nativeQueryRef": "Total Payment Orders"
+            }
+          ]
+        }
+      }
+    },
+    "autoSelectVisualType": true,
+    "drillFilterOtherVisuals": true
+  }
+}

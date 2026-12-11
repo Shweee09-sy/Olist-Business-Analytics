@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "99db7990ea3b5b123afe",
+  "position": {
+    "x": 258.84423234658112,
+    "y": 201.57780926105434,
+    "z": 3000,
+    "height": 93.916933860263953,
+    "width": 247.39094772947578,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public payments"
+                    }
+                  },
+                  "Property": "Average Instalments"
+                }
+              },
+              "queryRef": "public payments.Average Instalments",
+              "nativeQueryRef": "Average Instalments"
+            }
+          ]
+        }
+      }
+    },
+    "autoSelectVisualType": true,
+    "drillFilterOtherVisuals": true
+  }
+}

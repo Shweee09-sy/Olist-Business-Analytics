@@ -1,0 +1,105 @@
+relationship 9179360e-c9e9-4c44-86e1-e14cd1d39368
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public order_item'.shipping_limit_date
+	toColumn: LocalDateTable_af6c43d9-afd9-42e8-a8c6-6a8293a0a2d8.Date
+
+relationship bcbbc3cf-7c9f-4919-a2ee-b7a3d2332d39
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public orders'.order_approved_at
+	toColumn: LocalDateTable_243a010a-b936-49a8-b950-a104633d368c.Date
+
+relationship 653cf43e-bdb8-4268-b156-dc23b5985ed7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public orders'.order_delivered_carrier_date
+	toColumn: LocalDateTable_475aca47-2cf3-4e4e-821b-3b3e9cbf30ac.Date
+
+relationship c26bda21-ecca-4632-8f42-1bdfd106a566
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public orders'.order_delivered_customer_date
+	toColumn: LocalDateTable_b6c25f87-ae62-4a34-b823-0ba8472c56cc.Date
+
+relationship efc590f2-d9d8-44b8-9a7f-6ee3d444a086
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public orders'.order_estimated_delivery_date
+	toColumn: LocalDateTable_62a502a0-6d18-4164-b4f2-214954a707f8.Date
+
+relationship 848f99f6-8694-4965-8712-633bd2c44078
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public reviews'.review_creation_date
+	toColumn: LocalDateTable_bb4bc887-a9ab-4082-a07d-31eed597d434.Date
+
+relationship 989f5b44-2a06-4ec0-9fda-19fe9e54ed3e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public reviews'.review_answer_timestamp
+	toColumn: LocalDateTable_7ed19989-d41b-4900-90fd-2fba414f73ad.Date
+
+relationship 10c01499-ed0f-40df-ac3c-f114dc99dc21
+	fromColumn: 'public order_item'.order_id
+	toColumn: 'public orders'.order_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship ec29b1f9-4bcb-4ce8-9a57-eb67f72d6ddb
+	fromColumn: 'public order_item'.product_id
+	toColumn: 'public products'.product_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship deb61a36-af69-4d6b-b651-bfa7e6e4e5c1
+	fromColumn: 'public order_item'.seller_id
+	toColumn: 'public sellers'.seller_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship f7626e1b-ad31-49a4-b018-cf255137ac2d
+	fromColumn: 'public payments'.order_id
+	toColumn: 'public orders'.order_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 7e7e0457-ed3d-45b3-83bd-fe8c43d91146
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'public reviews'.order_id
+	toColumn: 'public orders'.order_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship d608af66-3ab4-4ef5-9972-96e713bd0c80
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cohort_retention_matrix.cohort_month
+	toColumn: LocalDateTable_b9153105-13ca-4221-ab0b-de4934715f34.Date
+
+relationship 4ed2cd1d-2556-16fa-5546-6a144688579a
+	fromColumn: 'public products'.product_category_name
+	toColumn: 'public category_translation'.product_category_name
+
+relationship 20827975-78af-85f3-1583-781cce22ec21
+	toCardinality: many
+	fromColumn: 'public geolocation'.geolocation_zip_code_prefix
+	toColumn: 'public customers'.customer_zip_code_prefix
+
+relationship 47098643-5c52-8686-78f2-ab5d5b1e0d0e
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'public geolocation'.geolocation_zip_code_prefix
+	toColumn: 'public sellers'.seller_zip_code_prefix
+
+relationship ca42fdd2-8fea-45ca-98a4-d68037d7d728
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_8e0510e9-cfb5-4d02-8909-2509cc275233.Date
+
+relationship 0504e797-aeef-4ca1-54b1-842534600a01
+	fromColumn: 'public orders'.order_purchase_timestamp
+	toColumn: Calendar.Date
+
+relationship e41e673d-a068-9feb-6f5d-13018716eb13
+	fromColumn: 'public customers'.customer_unique_id
+	toColumn: 'Customer Purchase Summary'.customer_unique_id
+
+relationship cf16ec9c-3f66-0402-c694-6e0f8b4ae065
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'public customers'.customer_id
+	toColumn: 'public orders'.customer_id
+

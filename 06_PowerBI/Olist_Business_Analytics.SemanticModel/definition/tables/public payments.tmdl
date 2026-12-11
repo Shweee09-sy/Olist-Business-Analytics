@@ -1,0 +1,114 @@
+table 'public payments'
+	lineageTag: b12e5e1f-afa7-4ad6-b9cf-21987d10990c
+
+	measure 'Total Payment Orders' =
+			
+			DISTINCTCOUNT('public payments'[order_id])
+		formatString: 0
+		lineageTag: a9078518-2aa6-43db-854d-efe0e21fce8b
+
+	measure 'Average Payment per Order' =
+			
+			DIVIDE(
+			    SUM('public payments'[payment_value]),
+			    DISTINCTCOUNT('public payments'[order_id]),
+			    0
+			)
+		lineageTag: ae912f96-db1b-4049-99ec-eea35c9c5f0a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Instalments' =
+			
+			AVERAGE('public payments'[payment_installments])
+		lineageTag: df60c24f-ea20-4f75-bd5e-dd954a9a5f31
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Payment Value Contribution %' =
+			
+			DIVIDE(
+			    SUM('public payments'[payment_value]),
+			    CALCULATE(
+			        SUM('public payments'[payment_value]),
+			        REMOVEFILTERS('public payments'[payment_type])
+			    ),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6746f2bf-1b2a-42da-964b-b92e9da1f781
+
+	measure 'Total Payment Records' =
+			
+			COUNTROWS('public payments')
+		formatString: 0
+		lineageTag: ebb28f85-2d69-4a7e-a47a-59f574894fce
+
+	column order_id
+		dataType: string
+		lineageTag: b44e7b01-af6a-4963-932d-abeb5935304d
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_sequential
+		dataType: int64
+		formatString: 0
+		lineageTag: a0a58c92-bca2-4a1c-9d9e-17571fc85d98
+		summarizeBy: sum
+		sourceColumn: payment_sequential
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: string
+		lineageTag: 145ec130-308e-4063-a452-3a19d1bd7cd7
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_installments
+		dataType: int64
+		formatString: 0
+		lineageTag: 989a0779-635f-4104-8a8f-12ebaf016f1f
+		summarizeBy: sum
+		sourceColumn: payment_installments
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_value
+		dataType: double
+		lineageTag: 1674e506-c931-4b00-b4c5-4566082feb4f
+		summarizeBy: sum
+		sourceColumn: payment_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Payment Value' =
+			
+			SUM('public payments'[payment_value])
+		lineageTag: f20a3350-e5cf-480c-8b7d-c11afa6fa669
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public payments' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:1537", "olist_ecommerce_analytics"),
+				    public_payments = Source{[Schema="public",Item="payments"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(public_payments,{"public.orders"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

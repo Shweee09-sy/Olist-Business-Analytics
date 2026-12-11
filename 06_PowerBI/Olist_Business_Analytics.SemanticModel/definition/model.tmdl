@@ -1,0 +1,44 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["public category_translation","public customers","public order_item","public orders","public payments","public products","public reviews","public sellers","_Measures","cohort_retention_matrix","rfm_customer_segmentation","public geolocation"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_RemovedChildren = [{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"992dc076-28a8-40e6-9009-45b2767ffe20","fromColumnLocalLineageTag":"df615892-b9ca-4a26-9c94-40675be9d543","toTableLocalLineageTag":"24aeba6a-879b-49a9-bcb0-4419d9f3fe11","toColumnLocalLineageTag":"e23fa4a1-9216-48ae-acde-91b9386e2cfd"}},"objectType":"Relationship"}]
+
+ref table 'public category_translation'
+ref table 'public customers'
+ref table 'public order_item'
+ref table DateTableTemplate_38f328f7-c419-466d-ba60-f7926dab6531
+ref table LocalDateTable_af6c43d9-afd9-42e8-a8c6-6a8293a0a2d8
+ref table 'public orders'
+ref table LocalDateTable_243a010a-b936-49a8-b950-a104633d368c
+ref table LocalDateTable_475aca47-2cf3-4e4e-821b-3b3e9cbf30ac
+ref table LocalDateTable_b6c25f87-ae62-4a34-b823-0ba8472c56cc
+ref table LocalDateTable_62a502a0-6d18-4164-b4f2-214954a707f8
+ref table 'public payments'
+ref table 'public products'
+ref table 'public reviews'
+ref table LocalDateTable_bb4bc887-a9ab-4082-a07d-31eed597d434
+ref table LocalDateTable_7ed19989-d41b-4900-90fd-2fba414f73ad
+ref table 'public sellers'
+ref table _Measures
+ref table cohort_retention_matrix
+ref table LocalDateTable_b9153105-13ca-4221-ab0b-de4934715f34
+ref table rfm_customer_segmentation
+ref table 'public geolocation'
+ref table Calendar
+ref table LocalDateTable_8e0510e9-cfb5-4d02-8909-2509cc275233
+ref table 'Customer Purchase Summary'
+
+ref cultureInfo en-US
+

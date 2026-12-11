@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "279633b01c346d86799b",
+  "position": {
+    "x": 187.83386772052791,
+    "y": 194.70583849079114,
+    "z": 4000,
+    "height": 91.626276936842885,
+    "width": 180.9618969502647,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public reviews"
+                    }
+                  },
+                  "Property": "Positive Review Rate"
+                }
+              },
+              "queryRef": "public reviews.Positive Review Rate",
+              "nativeQueryRef": "Positive Review Rate"
+            }
+          ]
+        }
+      }
+    },
+    "autoSelectVisualType": true,
+    "drillFilterOtherVisuals": true
+  }
+}

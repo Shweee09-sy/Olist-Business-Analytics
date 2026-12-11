@@ -1,0 +1,50 @@
+table 'Customer Purchase Summary'
+	lineageTag: 2f9083ee-3932-4fba-9a02-aa82fcd1826a
+
+	column customer_unique_id
+		lineageTag: 9264a98c-9b5a-4e84-b234-0f2c69af2791
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: public customers[customer_unique_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Count'
+		formatString: 0
+		lineageTag: ee018e3b-1748-49b8-9491-ae7efeb975d1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order Count]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Type'
+		lineageTag: 191c0c6c-5a00-4a98-9a8b-a9e7914c2e2f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Customer Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Customer Purchase Summary' = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    VALUES('public customers'[customer_unique_id]),
+				    "Order Count",
+				        CALCULATE(
+				            DISTINCTCOUNT('public orders'[order_id])
+				        ),
+				    "Customer Type",
+				        IF(
+				            CALCULATE(
+				                DISTINCTCOUNT('public orders'[order_id])
+				            ) > 1,
+				            "Returning Customer",
+				            "One-Time Customer"
+				        )
+				)
+
+	annotation PBI_Id = 46ec2bd23db64f53880a06ab388562ef
+

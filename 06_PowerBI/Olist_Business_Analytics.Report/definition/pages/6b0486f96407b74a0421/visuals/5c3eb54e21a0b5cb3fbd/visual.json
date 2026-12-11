@@ -1,0 +1,146 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5c3eb54e21a0b5cb3fbd",
+  "position": {
+    "x": 8.3333333333333339,
+    "y": 756.66666666666674,
+    "z": 7000,
+    "height": 306.66666666666669,
+    "width": 915,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public payments"
+                    }
+                  },
+                  "Property": "payment_type"
+                }
+              },
+              "queryRef": "public payments.payment_type",
+              "nativeQueryRef": "payment_type"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "public payments"
+                        }
+                      },
+                      "Property": "payment_value"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(public payments.payment_value)",
+              "nativeQueryRef": "Total Payment Value",
+              "displayName": "Total Payment Value",
+              "format": "\"R$\" #,0.00;-\"R$\" #,0.00;\"R$\" #,0.00"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public payments"
+                    }
+                  },
+                  "Property": "Total Payment Records"
+                }
+              },
+              "queryRef": "public payments.Total Payment Records",
+              "nativeQueryRef": "Total Payment Records"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public payments"
+                    }
+                  },
+                  "Property": "Average Payment per Order"
+                }
+              },
+              "queryRef": "public payments.Average Payment per Order",
+              "nativeQueryRef": "Average Payment per Order"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public payments"
+                    }
+                  },
+                  "Property": "Payment Value Contribution %"
+                }
+              },
+              "queryRef": "public payments.Payment Value Contribution %",
+              "nativeQueryRef": "Payment Value Contribution %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "public payments"
+                  }
+                },
+                "Property": "Average Payment per Order"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

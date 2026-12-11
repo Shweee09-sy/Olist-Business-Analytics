@@ -1,0 +1,68 @@
+table rfm_customer_segmentation
+	lineageTag: 3572f73d-c03c-4bf5-9c57-f855d34832ce
+
+	column customer_segment
+		dataType: string
+		lineageTag: 04fbb121-6ab4-426a-9f53-a57c64d09d21
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c2470b1-48a3-4db3-a766-73b85419c63d
+		summarizeBy: sum
+		sourceColumn: customer_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_recency_days
+		dataType: double
+		lineageTag: d31a7f24-9613-4977-9790-dbded1844581
+		summarizeBy: sum
+		sourceColumn: average_recency_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_frequency
+		dataType: string
+		lineageTag: e1564467-cf58-44f4-a46c-0751515a1978
+		summarizeBy: none
+		sourceColumn: average_frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_customer_value
+		dataType: string
+		lineageTag: 9bb97393-7aec-4fed-8b3a-049d8ca5114c
+		summarizeBy: none
+		sourceColumn: average_customer_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_customer_value
+		dataType: string
+		lineageTag: de96248c-68ce-4fb2-840d-42edc7a8abfb
+		summarizeBy: none
+		sourceColumn: total_customer_value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition rfm_customer_segmentation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\shwet\OneDrive\Desktop\Final BI Project\SQL\rfm_customer_segmentation.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_count", Int64.Type}, {"average_recency_days", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

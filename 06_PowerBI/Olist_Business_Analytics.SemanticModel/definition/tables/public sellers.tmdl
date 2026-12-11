@@ -1,0 +1,50 @@
+table 'public sellers'
+	lineageTag: 85c78e3b-fcd3-4f22-b046-bb902d9af090
+
+	column seller_id
+		dataType: string
+		lineageTag: 689f415a-b59c-43e1-9018-bacbd61a6e9f
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_zip_code_prefix
+		dataType: int64
+		formatString: 0
+		lineageTag: e425fe58-936d-4549-8664-05be7d341edc
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: 1263cd84-1ec6-4ba1-be6c-b931d252d72f
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: 897c5111-bb73-4445-9d2e-43dc8b77ae7a
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public sellers' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:1537", "olist_ecommerce_analytics"),
+				    public_sellers = Source{[Schema="public",Item="sellers"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(public_sellers,{"public.order_item"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

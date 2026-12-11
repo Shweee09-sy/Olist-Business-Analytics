@@ -1,0 +1,61 @@
+table 'public geolocation'
+	lineageTag: 1d044404-edbd-4a96-86d4-29e711aec8c2
+
+	column geolocation_zip_code_prefix
+		dataType: string
+		lineageTag: 5d6d7a81-3fb2-416c-9f29-03bca09f7ab3
+		summarizeBy: none
+		sourceColumn: geolocation_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column geolocation_lat
+		dataType: double
+		lineageTag: 12884557-d0dc-4036-8341-04eb56b452dc
+		summarizeBy: sum
+		sourceColumn: geolocation_lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column geolocation_lng
+		dataType: double
+		lineageTag: de1a143c-abfe-422a-a270-dfaf2ca61688
+		summarizeBy: sum
+		sourceColumn: geolocation_lng
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column geolocation_city
+		dataType: string
+		lineageTag: bb663bd8-94b9-461e-b293-18fb6d2c0651
+		summarizeBy: none
+		sourceColumn: geolocation_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column geolocation_state
+		dataType: string
+		lineageTag: 9823895f-df04-4913-8383-048299fdebd0
+		summarizeBy: none
+		sourceColumn: geolocation_state
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public geolocation' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:1537", "olist_ecommerce_analytics"),
+				    public_geolocation = Source{[Schema="public",Item="geolocation"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(public_geolocation,{{"geolocation_zip_code_prefix", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

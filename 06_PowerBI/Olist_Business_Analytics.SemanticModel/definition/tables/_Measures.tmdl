@@ -1,0 +1,186 @@
+table _Measures
+	lineageTag: 8f8d9689-3586-4feb-91b2-48d7f2a5dec5
+
+	measure 'Total Product Sales' =
+			
+			ROUND(SUM('public order_item'[price]),2)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: d6db888d-1430-4afc-bf5d-232330853284
+
+	measure 'Total Orders' =
+			
+			DISTINCTCOUNT('public orders'[order_id])
+		formatString: 0
+		lineageTag: d7c75f72-6aeb-4bcf-b024-6f54d2521eed
+
+	measure 'Unique Customers' =
+			
+			DISTINCTCOUNT('public customers'[customer_unique_id])
+		formatString: 0
+		lineageTag: facbd257-a092-4aa4-ac3a-84b3ce8c8ece
+
+	measure 'Average Order Value' =
+			
+			DIVIDE(
+			    [Total Product Sales],
+			    [Total Orders],
+			    0
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 339b0656-a59c-4a39-a67f-c0ff6a10db36
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Avg. Review Score' =
+			
+			AVERAGE('public reviews'[review_score])
+		lineageTag: f5a8da07-88b8-4238-9cd3-fe0360d18b87
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Repeat Customer Rate' =
+			
+			VAR CustomerOrders =
+			    ADDCOLUMNS(
+			        VALUES('public customers'[customer_unique_id]),
+			        "OrderCount",
+			            CALCULATE(
+			                DISTINCTCOUNT('public orders'[order_id])
+			            )
+			    )
+			VAR RepeatCustomers =
+			    COUNTROWS(
+			        FILTER(CustomerOrders, [OrderCount] > 1)
+			    )
+			VAR TotalCustomers =
+			    COUNTROWS(CustomerOrders)
+			RETURN
+			    DIVIDE(RepeatCustomers, TotalCustomers, 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 48e9f63a-e7ab-482f-92a6-abc8d2d8a55d
+
+	measure 'Average Orders per Customer' =
+			
+			DIVIDE(
+			    [Total Orders],
+			    [Unique Customers],
+			    0
+			)
+		lineageTag: 4d762138-fc7b-4a39-af38-ac7ce3767418
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delivered by Estimated Date Rate' =
+			
+			VAR EligibleDeliveredOrders =
+			    CALCULATE(
+			        DISTINCTCOUNT('public orders'[order_id]),
+			        'public orders'[order_status] = "delivered",
+			        FILTER(
+			            'public orders',
+			            NOT ISBLANK('public orders'[order_delivered_customer_date])
+			                && NOT ISBLANK('public orders'[order_estimated_delivery_date])
+			        )
+			    )
+			
+			VAR OnTimeOrders =
+			    CALCULATE(
+			        DISTINCTCOUNT('public orders'[order_id]),
+			        'public orders'[order_status] = "delivered",
+			        FILTER(
+			            'public orders',
+			            NOT ISBLANK('public orders'[order_delivered_customer_date])
+			                && NOT ISBLANK('public orders'[order_estimated_delivery_date])
+			                && 'public orders'[order_delivered_customer_date]
+			                    <= 'public orders'[order_estimated_delivery_date]
+			        )
+			    )
+			
+			RETURN
+			    DIVIDE(OnTimeOrders, EligibleDeliveredOrders, 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d97937ff-8b76-4410-b404-39c2fc1e336b
+
+	measure 'Average Delivery Time' =
+			
+			CALCULATE(
+			    AVERAGEX(
+			        FILTER(
+			            'public orders',
+			            NOT ISBLANK('public orders'[order_delivered_customer_date])
+			                && NOT ISBLANK('public orders'[order_purchase_timestamp])
+			        ),
+			        DATEDIFF(
+			            'public orders'[order_purchase_timestamp],
+			            'public orders'[order_delivered_customer_date],
+			            DAY
+			        )
+			    ),
+			    'public orders'[order_status] = "delivered"
+			)
+		lineageTag: a8978072-68de-42fb-bc08-03c08362e3b5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Low Rating Rate' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        DISTINCTCOUNT('public reviews'[order_id]),
+			        'public reviews'[review_score] <= 2
+			    ),
+			    DISTINCTCOUNT('public reviews'[order_id]),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fd38adc8-996f-4b65-a37e-8b1c5ab53a5b
+
+	measure 'Previous Month Sales' =
+			
+			CALCULATE(
+			    [Total Product Sales],
+			    DATEADD('Calendar'[Date], -1, MONTH)
+			)
+		lineageTag: c3b384cc-2a0a-495a-ad5d-1da8be72ba77
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MoM Sales Growth %' =
+			
+			VAR CurrentSales = [Total Product Sales]
+			VAR PreviousSales = [Previous Month Sales]
+			RETURN
+			    IF(
+			        ISBLANK(PreviousSales),
+			        BLANK(),
+			        DIVIDE(
+			            CurrentSales - PreviousSales,
+			            PreviousSales
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b5168a84-3399-46ec-b3c9-27f511c9fce7
+
+	column Dummy
+		dataType: string
+		isHidden
+		lineageTag: 1a56263f-0192-4cfa-8de0-4e54545c4799
+		summarizeBy: none
+		sourceColumn: Dummy
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Dummy = _t])
+				in
+				    Source
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
