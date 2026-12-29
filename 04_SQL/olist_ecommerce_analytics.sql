@@ -1,4 +1,4 @@
-/*select current_database();
+select current_database();
 select* from customers;
 select Count(*) from customers;
 SELECT
@@ -12,16 +12,16 @@ select Count(*) from orders;
 select count(*) from products;
 
 
-/*CREATE TABLE sellers (
+CREATE TABLE sellers (
     seller_id VARCHAR(50) PRIMARY KEY,
     seller_zip_code_prefix INTEGER,
     seller_city VARCHAR(100),
     seller_state VARCHAR(5)
-);*/
+);
 
 select count(*) from sellers;
 
-/*CREATE TABLE payments (
+CREATE TABLE payments (
     order_id VARCHAR(50) NOT NULL,
     payment_sequential INTEGER NOT NULL,
     payment_type VARCHAR(30),
@@ -34,12 +34,12 @@ select count(*) from sellers;
     CONSTRAINT fk_payments_orders
         FOREIGN KEY (order_id)
         REFERENCES orders(order_id)
-);*/
+);
 
 select count(*) from payments;
 
 
-/*CREATE TABLE reviews (
+CREATE TABLE reviews (
     review_id VARCHAR(50) NOT NULL,
     order_id VARCHAR(50) NOT NULL,
     review_score INTEGER,
@@ -52,26 +52,26 @@ select count(*) from payments;
     CONSTRAINT fk_reviews_orders
         FOREIGN KEY (order_id)
         REFERENCES orders(order_id)
-);*/
+);
 
 select count(*) from reviews;
 
 
-/*CREATE TABLE category_translation (
+CREATE TABLE category_translation (
     product_category_name VARCHAR(100) PRIMARY KEY,
     product_category_name_english VARCHAR(100)
-);*/
+);
 
 select count(*) from category_translation;
 
 
-/*CREATE TABLE geolocation (
+CREATE TABLE geolocation (
     geolocation_zip_code_prefix INTEGER,
     geolocation_lat NUMERIC(12,8),
     geolocation_lng NUMERIC(12,8),
     geolocation_city VARCHAR(100),
     geolocation_state VARCHAR(5)
-);*/
+);
 select count(*) from geolocation;
 
 select 'customers' as table_name, count(*) as total_row from customers
@@ -93,7 +93,7 @@ union all
 select 'category_translation', count(*) from category_translation;
 
 
-/*-- Orders without a matching customer
+-- Orders without a matching customer
 SELECT COUNT(*) AS unmatched_customers
 FROM orders o
 LEFT JOIN customers c
@@ -138,7 +138,7 @@ REFERENCES products(product_id);
 ALTER TABLE order_item
 ADD CONSTRAINT fk_order_items_sellers
 FOREIGN KEY (seller_id)
-REFERENCES sellers(seller_id);*/
+REFERENCES sellers(seller_id);
 
 
 SELECT
